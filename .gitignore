@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+.env
+*.egg-info/
+bandit_report.json
+pip_audit_report.json
+.DS_Store
+*.log
