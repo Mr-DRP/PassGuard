@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — PassGuard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ user.username }}!</h2>
+<p class="text-muted">Role: {{ user.role|upper }}</p>
+
+<div class="row mt-4">
+  <div class="col-md-4 mb-3">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <h5>&#128269; Password Checker</h5>
+        <p>Test your password strength</p>
+        <a href="{% url 'checker' %}" class="btn btn-primary">Check Now</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <h5>&#128273; Password Generator</h5>
+        <p>Generate secure passwords</p>
+        <a href="{% url 'generator' %}" class="btn btn-success">Generate</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <h5>&#128203; History</h5>
+        <p>View past checks</p>
+        <a href="{% url 'history' %}" class="btn btn-info">View History</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if is_admin %}
+  <h3 class="mt-5">All Users (Admin)</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>Username</th><th>Email</th><th>Role</th><th>2FA</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>{% if u.is_2fa_verified %}&#9989;{% else %}&#10060;{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}
