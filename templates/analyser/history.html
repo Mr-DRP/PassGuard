@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}History — PassGuard{% endblock %}
+{% block content %}
+<h3>&#128203; Analysis History</h3>
+<table class="table table-striped mt-3">
+  <thead>
+    <tr>
+      {% if user.role == "admin" %}<th>User</th>{% endif %}
+      <th>Password Hint</th>
+      <th>Score</th>
+      <th>Label</th>
+      <th>Entropy</th>
+      <th>Breached</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in records %}
+      <tr>
+        {% if user.role == "admin" %}<td>{{ r.user.username }}</td>{% endif %}
+        <td><code>{{ r.password_hint }}</code></td>
+        <td>{{ r.score }}/7</td>
+        <td>
+          <span class="badge
+            {% if r.label == "Strong" %}bg-success
+            {% elif r.label == "Moderate" %}bg-warning text-dark
+            {% else %}bg-danger{% endif %}">
+            {{ r.label }}
+          </span>
+        </td>
+        <td>{{ r.entropy }} bits</td>
+        <td>{% if r.breached %}&#9888; Yes{% else %}&#9989; No{% endif %}</td>
+        <td>{{ r.checked_at|date:"d M Y H:i" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-center text-muted">No checks yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
