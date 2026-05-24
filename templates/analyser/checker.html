@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Password Checker — PassGuard{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h3 class="mb-4">&#128269; Password Strength Checker</h3>
+        <div class="mb-3">
+          <label class="form-label">Enter a password to check:</label>
+          <input type="text" id="password" class="form-control form-control-lg"
+                 placeholder="Type password here..." autocomplete="off">
+        </div>
+        <div class="progress mb-3" style="height: 25px;">
+          <div id="strength-bar" class="progress-bar" role="progressbar" style="width: 0%;">
+            <span id="strength-label">Enter a password</span>
+          </div>
+        </div>
+        <div id="entropy" class="text-muted mb-2"></div>
+        <div id="hibp-result" class="mb-2"></div>
+        <div id="warnings" class="mb-2"></div>
+        <div id="suggestions" class="mb-2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+{% load static %}
+<script src="{% static 'js/strength_meter.js' %}"></script>
+{% endblock %}

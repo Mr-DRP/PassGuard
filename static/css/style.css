@@ -1,0 +1,39 @@
+body {
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+.progress {
+  border-radius: 12px;
+  background-color: #e9ecef;
+}
+
+.progress-bar {
+  border-radius: 12px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.font-monospace {
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.badge {
+  font-size: 0.9rem;
+}
+
+.card-body h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Generator — PassGuard{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h3 class="mb-4">&#128273; Secure Password Generator</h3>
+        <div class="mb-3">
+          <label class="form-label">Length: <span id="length-display">16</span></label>
+          <input type="range" id="length" class="form-range" min="8" max="64" value="16">
+        </div>
+        <div class="form-check mb-2">
+          <input type="checkbox" id="uppercase" class="form-check-input" checked>
+          <label class="form-check-label">Uppercase (A-Z)</label>
+        </div>
+        <div class="form-check mb-2">
+          <input type="checkbox" id="numbers" class="form-check-input" checked>
+          <label class="form-check-label">Numbers (0-9)</label>
+        </div>
+        <div class="form-check mb-3">
+          <input type="checkbox" id="symbols" class="form-check-input" checked>
+          <label class="form-check-label">Symbols (!@#$%)</label>
+        </div>
+        <button id="generate-btn" class="btn btn-success btn-lg w-100 mb-3">
+          Generate Password
+        </button>
+        <div class="input-group">
+          <input type="text" id="result" class="form-control form-control-lg font-monospace"
+                 readonly placeholder="Click Generate...">
+          <button id="copy-btn" class="btn btn-outline-secondary">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+{% load static %}
+<script src="{% static 'js/generator.js' %}"></script>
+{% endblock %}
