@@ -41,7 +41,7 @@ def analyse_api(request):
             score=result["score"],
             label=result["label"],
             entropy=result["entropy"],
-            breached="breach" in result["hibp_result"].lower(),
+            breached=result["breached"],
         )
 
     return JsonResponse(result)

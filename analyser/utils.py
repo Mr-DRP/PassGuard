@@ -131,5 +131,6 @@ def get_strength(password):
         "entropy": round(entropy, 1),
         "warnings": warnings,
         "hibp_result": hibp_msg,
+        "breached": breached,
         "suggestions": suggestions,
     }
