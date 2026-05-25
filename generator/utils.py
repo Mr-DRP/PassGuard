@@ -4,8 +4,8 @@ import string
 
 def generate_password(length=16, use_symbols=True, use_numbers=True, use_upper=True):
     """Generate a cryptographically secure password using the secrets module."""
-    if length < 4:
-        length = 4
+    if length < 8:
+        length = 8
     if length > 128:
         length = 128
 

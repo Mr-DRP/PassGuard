@@ -1,5 +1,6 @@
 from django import forms
 from .models import CustomUser
+from analyser.utils import get_strength
 
 
 class RegisterForm(forms.ModelForm):
@@ -17,6 +18,17 @@ class RegisterForm(forms.ModelForm):
             "username": forms.TextInput(attrs={"class": "form-control", "placeholder": "Username"}),
             "email": forms.EmailInput(attrs={"class": "form-control", "placeholder": "Email"}),
         }
+
+    def clean_password(self):
+        pw = self.cleaned_data.get("password")
+        if pw:
+            result = get_strength(pw)
+            if result["label"] == "Weak":
+                reasons = result["suggestions"] or ["Password is too weak."]
+                raise forms.ValidationError(
+                    "Password is too weak: " + " ".join(reasons)
+                )
+        return pw
 
     def clean(self):
         cleaned_data = super().clean()
